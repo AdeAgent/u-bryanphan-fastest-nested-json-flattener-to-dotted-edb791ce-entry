@@ -83,6 +83,9 @@ for (let i = 0; i < sortedNames.length; i++) {
   position[colIndex.get(sortedNames[i])] = i;
 }
 const width = sortedNames.length;
+// The 96-column split below is measured, not guessed: at or under
+// it, joining a reused dense row beats sorting sparse cells; above
+// it, comma runs win on wide tables where most cells are empty.
 const parts = [sortedNames.map(quoted).join(',')];
 
 if (width <= 96) {
